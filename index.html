@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Notes App | Zamonaviy Eslatmalar Ilovasi</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1><i class="fas fa-pen-fancy"></i> Notes App</h1>
+        <p>Eslatmalaringizni saqlang, tahrirlang va ranglar bilan bezang</p>
+    </div>
+
+    <div class="stats" id="statsContainer">
+        <div class="stat-card"><i class="fas fa-sticky-note"></i> <span id="totalNotes">0</span> ta eslatma</div>
+        <div class="stat-card"><i class="fas fa-search"></i> Qidiruv natijasi: <span id="searchCount">0</span></div>
+    </div>
+
+    <div class="main-grid">
+        <!-- Yangi eslatma qo'shish paneli -->
+        <div class="form-panel">
+            <h2><i class="fas fa-plus-circle"></i> Yangi eslatma</h2>
+            <div class="input-group">
+                <label>Sarlavha</label>
+                <input type="text" id="noteTitle" placeholder="Masalan: Uchrashuv..." maxlength="60">
+            </div>
+            <div class="input-group">
+                <label>Matn</label>
+                <textarea id="noteDesc" placeholder="Eslatma matni..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Rang aksenti</label>
+                <div class="color-options" id="colorOptions">
+                    <div class="color-circle" data-color="#f59e0b" style="background: #f59e0b;"></div>
+                    <div class="color-circle" data-color="#ec4899" style="background: #ec4899;"></div>
+                    <div class="color-circle" data-color="#3b82f6" style="background: #3b82f6;"></div>
+                    <div class="color-circle" data-color="#10b981" style="background: #10b981;"></div>
+                    <div class="color-circle" data-color="#8b5cf6" style="background: #8b5cf6;"></div>
+                    <div class="color-circle" data-color="#ef4444" style="background: #ef4444;"></div>
+                </div>
+            </div>
+            <button class="btn-submit" id="addNoteBtn"><i class="fas fa-save"></i> Eslatma qo'shish</button>
+        </div>
+
+        <!-- Eslatmalar ro'yxati -->
+        <div class="notes-panel">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Eslatmalar ichidan qidirish...">
+            </div>
+            <div class="notes-grid" id="notesGrid">
+                <!-- Dinamik eslatmalar -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tahrirlash modal oynasi -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-edit"></i> Eslatmani tahrirlash</h3>
+        <div class="input-group">
+            <label>Sarlavha</label>
+            <input type="text" id="editTitle" placeholder="Sarlavha">
+        </div>
+        <div class="input-group">
+            <label>Matn</label>
+            <textarea id="editDesc" rows="4" placeholder="Eslatma matni"></textarea>
+        </div>
+        <div class="modal-buttons">
+            <button class="cancel-modal" id="closeModalBtn">Bekor qilish</button>
+            <button class="save-modal" id="saveEditBtn">Saqlash</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast">✨ Amal bajarildi</div>
+
+<script src="script.js"></script>
+</body>
+</html>
